@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Road to Superman Pro v5.0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-card: #1d273a;
+            --border-color: #2c3a54;
+            --text-primary: #e6edf3;
+            --text-secondary: #a6b3cc;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --glass-bg: rgba(29, 39, 58, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f3a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .logo-text { 
+            font-weight: 900; 
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .road-to { 
+            display: block; 
+            font-size: 1.5em; 
+            color: #a6b3cc;
+            margin-bottom: -5px;
+        }
+        .superman { 
+            display: inline-block; 
+            font-size: 2.5em; 
+            color: #ffffff;
+        }
+        .pro-badge {
+            display: inline-block;
+            background: #ffffff;
+            color: #0a0e1a;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.65em;
+            font-weight: 800;
+            margin-left: 8px;
+            position: relative;
+            top: -5px;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.65em;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+        
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quick-stat {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .quick-stat-label {
+            font-size: 0.7em;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .quick-stat-value {
+            font-size: 1.4em;
+            font-weight: 800;
+            color: var(--accent-blue);
+        }
+        
+        .section-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 20px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .section-icon {
+            font-size: 1.8em;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-title { 
+            font-size: 1.4em; 
+            font-weight: 800; 
+            flex-grow: 1;
+        }
+        
+        .phase-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: var(--glass-bg);
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .phase-tab {
+            flex: 1;
+            padding: 15px 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: 0.9em;
+            touch-action: manipulation;
+            position: relative;
+        }
+        
+        .phase-tab.deload::after {
+            content: 'DELOAD';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--accent-orange);
+            color: white;
+            font-size: 0.6em;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        
+        .phase-tab:active { transform: scale(0.95); }
+        .phase-tab.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+        
+        .workout-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .workout-day {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-weight: 600;
+            font-size: 0.75em;
+            touch-action: manipulation;
+        }
+        
+        .workout-day:active { transform: scale(0.9); }
+        .workout-day.training { background: linear-gradient(135deg, #3b82f6, #1e40af); }
+        .workout-day.cardio { background: linear-gradient(135deg, #10b981, #047857); }
+        .workout-day.hiit { background: linear-gradient(135deg, #f59e0b, #b45309); }
+        .workout-day.rest { background: linear-gradient(135deg, #374151, #1f2937); }
+        
+        .workout-day.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px currentColor;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .exercise-list {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        
+        .exercise-item {
+            background: var(--glass-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid var(--glass-border);
+            touch-action: manipulation;
+        }
+        
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .exercise-check {
+            min-width: 32px;
+            min-height: 32px;
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+        
+        .exercise-check:active { transform: scale(0.9); }
+        .exercise-check.checked {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-color: transparent;
+        }
+        
+        .exercise-check.checked::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .exercise-name { 
+            font-weight: 700; 
+            flex-grow: 1;
+            font-size: 1em;
+        }
+        
+        .exercise-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-left: 44px;
+        }
+        
+        .log-weight-btn {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-green);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .log-weight-btn:active { transform: scale(0.95); }
+        
+        .weight-history {
+            font-size: 0.75em;
+            color: var(--accent-green);
+            margin-left: 44px;
+            margin-top: 5px;
+            padding: 5px 10px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .rest-timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 44px;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            font-size: 0.85em;
+        }
+        
+        .timer-display {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--accent-blue);
+            min-width: 60px;
+        }
+        
+        .timer-btn {
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .timer-btn:active { transform: scale(0.95); }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 18px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--glass-border);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            position: relative;
+        }
+        
+        .progress-card:active {
+            transform: scale(0.95);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .progress-card .badge-indicator {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        .card-icon { font-size: 2em; margin-bottom: 6px; }
+        .card-value { 
+            font-size: 1.6em; 
+            font-weight: 800; 
+            margin: 3px 0;
+            color: var(--accent-blue);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            font-size: 1.05em;
+            min-height: 50px;
+            touch-action: manipulation;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-primary);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+        
+        .btn-secondary:active { transform: scale(0.95); }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+        
+        .modal.show { display: flex; }
+        
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: calc(100% - 30px);
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            margin: 15px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            touch-action: manipulation;
+        }
+        
+        .close-btn:active { transform: scale(0.9); }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-primary);
+            border-radius: 12px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 16px 24px;
+            border-radius: 12px;
+            z-index: 2000;
+            max-width: 90%;
+            text-align: center;
+        }
+        
+        .toast.success { border-left: 4px solid var(--accent-green); }
+        .toast.error { border-left: 4px solid var(--accent-red); }
+        .toast.warning { border-left: 4px solid var(--accent-orange); }
+        
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .warning-box h4 {
+            color: var(--accent-red);
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .info-box h4 {
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .success-box h4 {
+            color: var(--accent-green);
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            border: none;
+            background: none;
+            font-size: 0.75em;
+            touch-action: manipulation;
+            flex: 1;
+        }
+        
+        .nav-btn:active { transform: scale(0.95); }
+        .nav-btn.active { color: var(--accent-blue); }
+        .nav-btn i { font-size: 1.5em; }
+        
+        .photo-upload {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            touch-action: manipulation;
+        }
+        
+        .photo-upload:active {
+            transform: scale(0.98);
+            border-color: var(--accent-blue);
+        }
+        
+        .photo-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+        
+        .chart-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .energy-slider, input[type="range"] {
+            width: 100%;
+            margin: 20px 0;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .energy-value {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+        
+        .energy-low { color: var(--accent-red); }
+        .energy-medium { color: var(--accent-orange); }
+        .energy-high { color: var(--accent-green); }
+        
+        .water-tracker {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .water-glass {
+            aspect-ratio: 1;
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s;
+        }
+        
+        .water-glass.filled {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            border-color: transparent;
+        }
+        
+        .water-glass:active { transform: scale(0.9); }
+        
+        .sleep-rating {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .sleep-option {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            margin: 0 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+        }
+        
+        .sleep-option:active { transform: scale(0.95); }
+        .sleep-option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        .sleep-emoji {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .badge-item {
+            background: var(--glass-bg);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+        
+        .badge-item.unlocked {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .badge-item.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+        
+        .badge-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+        
+        .badge-name {
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .badge-desc {
+            font-size: 0.75em;
+            color: var(--text-secondary);
+        }
+        
+        @media (min-width: 768px) {
+            .progress-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .workout-days {
+                grid-template-columns: repeat(7, 1fr);
+            }
+            .road-to { font-size: 2em; }
+            .superman { font-size: 3.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-content">
+        <header class="header">
+            <div class="logo-text">
+                <span class="road-to">ROAD TO</span>
+                <span class="superman">SUPERMAN<span class="pro-badge">PRO</span><span class="version-badge">v5.0</span></span>
+            </div>
+            <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9em;">
+                De <span id="header-start">--</span>kg à <span id="header-target">--</span>kg
+            </p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div id="streak-display" style="display: none;">
+                <div class="streak-badge">
+                    <i class="fas fa-fire"></i>
+                    <span id="streak-count">0</span> jours
+                </div>
+            </div>
+        </header>
+
+        <div class="quick-stats">
+            <div class="quick-stat" onclick="showDayModal()">
+                <div class="quick-stat-label">JOUR</div>
+                <div class="quick-stat-value" id="current-day">--</div>
+            </div>
+            <div class="quick-stat" onclick="showWeightModal()">
+                <div class="quick-stat-label">POIDS</div>
+                <div class="quick-stat-value" id="current-weight">--</div>
+            </div>
+            <div class="quick-stat" onclick="showEnergyModal()">
+                <div class="quick-stat-label">ÉNERGIE</div>
+                <div class="quick-stat-value" id="energy-display">--</div>
+            </div>
+        </div>
+
+        <div id="health-alert-container"></div>
+
+        <div class="phase-tabs">
+            <div class="phase-tab active" onclick="selectPhase(1)">
+                <div style="font-weight: 800; margin-bottom: 5px;">Phase 1</div>
+                <div style="font-size: 0.85em; opacity: 0.8;">J1-30</div>
+            </div>
+            <div class="phase-tab" onclick="selectPhase(2)">
+                <div style="font-weight: 800; margin-bottom: 5px;">Phase 2</div>
+                <div style="font-size: 0.85em; opacity: 0.8;">J31-60</div>
+            </div>
+            <div class="phase-tab" onclick="selectPhase(3)">
+                <div style="font-weight: 800; margin-bottom: 5px;">Phase 3</div>
+                <div style="font-size: 0.85em; opacity: 0.8;">J61-90</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-icon">🏋️</div>
+                <h2 class="section-title">Entraînement</h2>
+            </div>
+
+            <div class="workout-days">
+                <div class="workout-day training active" onclick="selectDay(0)">
+                    <div style="font-weight: 800;">LUN</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">Push</div>
+                </div>
+                <div class="workout-day training" onclick="selectDay(1)">
+                    <div style="font-weight: 800;">MAR</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">Legs</div>
+                </div>
+                <div class="workout-day cardio" onclick="selectDay(2)">
+                    <div style="font-weight: 800;">MER</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">Zone2</div>
+                </div>
+                <div class="workout-day training" onclick="selectDay(3)">
+                    <div style="font-weight: 800;">JEU</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">Pull</div>
+                </div>
+                <div class="workout-day training" onclick="selectDay(4)">
+                    <div style="font-weight: 800;">VEN</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">Legs</div>
+                </div>
+                <div class="workout-day hiit" onclick="selectDay(5)">
+                    <div style="font-weight: 800;">SAM</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">HIIT</div>
+                </div>
+                <div class="workout-day rest" onclick="selectDay(6)">
+                    <div style="font-weight: 800;">DIM</div>
+                    <div style="font-size: 0.7em; margin-top: 2px;">Repos</div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 id="workout-title" style="font-size: 1.2em; font-weight: 700;">Séance Push</h3>
+                <button onclick="markWorkoutComplete()" class="btn-secondary" style="padding: 8px 16px;">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+            <div class="exercise-list" id="exercise-list"></div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-icon">🍽️</div>
+                <h2 class="section-title">Nutrition</h2>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 15px; padding: 15px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); border-radius: 12px;">
+                <div style="font-size: 1.3em; font-weight: 700; color: var(--accent-blue);" id="calorie-display">
+                    -- kcal/jour
+                </div>
+                <div style="font-size: 0.85em; color: var(--text-secondary); margin-top: 5px;">
+                    Fenêtre: 12h-20h
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+                <div onclick="showMacroInfo('protein')" style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; border: 1px solid rgba(59, 130, 246, 0.3);">
+                    <div style="font-size: 1.5em; font-weight: 800; color: #3b82f6;" id="protein-value">180g</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary); margin-top: 5px;">Protéines</div>
+                </div>
+                <div onclick="showMacroInfo('carbs')" style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    <div style="font-size: 1.5em; font-weight: 800; color: #10b981;" id="carbs-value">250g</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary); margin-top: 5px;">Glucides</div>
+                </div>
+                <div onclick="showMacroInfo('fats')" style="background: rgba(245, 158, 11, 0.1); padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <div style="font-size: 1.5em; font-weight: 800; color: #f59e0b;" id="fats-value">70g</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary); margin-top: 5px;">Lipides</div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 12px; font-size: 1.1em;">Repas</h3>
+            <div id="meal-list" style="display: grid; gap: 10px;"></div>
+
+            <h3 style="margin-top: 25px; margin-bottom: 12px; font-size: 1.1em;">Suppléments</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                <div onclick="showSupplementInfo('carnitine')" style="background: rgba(239, 68, 68, 0.1); padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <div style="font-size: 2em; margin-bottom: 8px;">🔥</div>
+                    <div style="font-weight: 700; font-size: 0.95em; margin-bottom: 5px;">L-Carnitine</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary);">A jeun</div>
+                </div>
+                <div onclick="showSupplementInfo('vitamine-d3')" style="background: rgba(245, 158, 11, 0.1); padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <div style="font-size: 2em; margin-bottom: 8px;">☀️</div>
+                    <div style="font-weight: 700; font-size: 0.95em; margin-bottom: 5px;">Vitamine D3</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary);">Matin</div>
+                </div>
+                <div onclick="showSupplementInfo('omega-3')" style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(59, 130, 246, 0.3);">
+                    <div style="font-size: 2em; margin-bottom: 8px;">🐟</div>
+                    <div style="font-weight: 700; font-size: 0.95em; margin-bottom: 5px;">Omega-3</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary);">Matin+Soir</div>
+                </div>
+                <div onclick="showSupplementInfo('creatine')" style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    <div style="font-size: 2em; margin-bottom: 8px;">⚡</div>
+                    <div style="font-weight: 700; font-size: 0.95em; margin-bottom: 5px;">Créatine</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary);">Post-WO</div>
+                </div>
+                <div onclick="showSupplementInfo('magnesium')" style="background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(139, 92, 246, 0.3);">
+                    <div style="font-size: 2em; margin-bottom: 8px;">🔵</div>
+                    <div style="font-weight: 700; font-size: 0.95em; margin-bottom: 5px;">Magnésium</div>
+                    <div style="font-size: 0.75em; color: var(--text-secondary);">Soir</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-grid">
+            <div class="progress-card" onclick="showBodyFatModal()">
+                <div class="card-icon">📊</div>
+                <div style="color: var(--text-secondary); font-weight: 600; font-size: 0.75em;">MASSE GRASSE</div>
+                <div class="card-value" id="body-fat">--</div>
+                <div style="color: var(--text-secondary); font-size: 0.65em;">Obj: 15%</div>
+            </div>
+            
+            <div class="progress-card" onclick="showSleepModal()">
+                <div class="card-icon">😴</div>
+                <div style="color: var(--text-secondary); font-weight: 600; font-size: 0.75em;">SOMMEIL</div>
+                <div class="card-value" id="sleep-display">--</div>
+                <div style="color: var(--text-secondary); font-size: 0.65em;">Heures</div>
+            </div>
+            
+            <div class="progress-card" onclick="showWaterModal()">
+                <div class="card-icon">💧</div>
+                <div style="color: var(--text-secondary); font-weight: 600; font-size: 0.75em;">HYDRATATION</div>
+                <div class="card-value" id="water-display">--</div>
+                <div style="color: var(--text-secondary); font-size: 0.65em;">/ 4L</div>
+            </div>
+            
+            <div class="progress-card" onclick="showMeasurementsModal()">
+                <div class="card-icon">📏</div>
+                <div style="color: var(--text-secondary); font-weight: 600; font-size: 0.75em;">MESURES</div>
+                <div class="card-value" style="font-size: 1.3em;">Suivre</div>
+            </div>
+            
+            <div class="progress-card" onclick="showRMCalculator()">
+                <div class="card-icon">💪</div>
+                <div style="color: var(--text-secondary); font-weight: 600; font-size: 0.75em;">1RM</div>
+                <div class="card-value" style="font-size: 1.3em;">Calc</div>
+            </div>
+            
+            <div class="progress-card" onclick="showBadgesModal()">
+                <div class="badge-indicator" id="badge-indicator" style="display: none;"></div>
+                <div class="card-icon">🏆</div>
+                <div style="color: var(--text-secondary); font-weight: 600; font-size: 0.75em;">BADGES</div>
+                <div class="card-value" id="badges-count" style="font-size: 1.3em;">0/10</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-icon">📝</div>
+                <h2 class="section-title">Journal</h2>
+            </div>
+            <textarea id="daily-notes" placeholder="Notes du jour..." style="height: 100px; font-size: 0.95em;"></textarea>
+            <button class="btn-primary" onclick="saveData()">
+                <i class="fas fa-save"></i> Sauvegarder
+            </button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-btn active" onclick="showTab('workout')">
+            <i class="fas fa-dumbbell"></i>
+            <span>Workout</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('progress')">
+            <i class="fas fa-chart-line"></i>
+            <span>Progrès</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('photos')">
+            <i class="fas fa-camera"></i>
+            <span>Photos</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('more')">
+            <i class="fas fa-ellipsis-h"></i>
+            <span>Plus</span>
+        </button>
+    </div>
+
+    <!-- TOUS LES MODALS (identiques au code original) -->
+    <div class="modal" id="setup-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 20px; text-align: center; font-size: 1.3em;">Configuration</h2>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Poids de départ (kg)</label>
+                <input type="number" id="setup-weight" step="0.1" placeholder="Ex: 106">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Poids objectif (kg)</label>
+                <input type="number" id="setup-target" step="0.1" placeholder="Ex: 90">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Âge</label>
+                    <input type="number" id="setup-age" placeholder="30">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Taille (cm)</label>
+                    <input type="number" id="setup-height" placeholder="175" value="175">
+                </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Genre</label>
+                <select id="setup-gender">
+                    <option value="male">Homme</option>
+                    <option value="female">Femme</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Jour de départ (1-90)</label>
+                <input type="number" id="setup-day" min="1" max="90" value="1">
+            </div>
+            <button class="btn-primary" onclick="completeSetup()">
+                <i class="fas fa-rocket"></i> Démarrer
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="sleep-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('sleep-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Sommeil - Jour <span id="sleep-day">--</span></h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9em;">
+                Le sommeil = 50% de tes résultats. 7-9h minimum pour récupération optimale.
+            </p>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Heures de sommeil</label>
+                <input type="number" id="sleep-hours" step="0.5" min="0" max="12" placeholder="8">
+            </div>
+            <h4 style="margin-bottom: 15px; font-size: 1em;">Qualité du sommeil</h4>
+            <div class="sleep-rating">
+                <div class="sleep-option" onclick="selectedSleepQuality = 'bad'; document.querySelectorAll('.sleep-option').forEach(o => o.classList.remove('selected')); event.currentTarget.classList.add('selected');">
+                    <div class="sleep-emoji">😫</div>
+                    <div style="font-size: 0.85em;">Mauvais</div>
+                </div>
+                <div class="sleep-option" onclick="selectedSleepQuality = 'ok'; document.querySelectorAll('.sleep-option').forEach(o => o.classList.remove('selected')); event.currentTarget.classList.add('selected');">
+                    <div class="sleep-emoji">😐</div>
+                    <div style="font-size: 0.85em;">OK</div>
+                </div>
+                <div class="sleep-option" onclick="selectedSleepQuality = 'good'; document.querySelectorAll('.sleep-option').forEach(o => o.classList.remove('selected')); event.currentTarget.classList.add('selected');">
+                    <div class="sleep-emoji">😊</div>
+                    <div style="font-size: 0.85em;">Bon</div>
+                </div>
+                <div class="sleep-option" onclick="selectedSleepQuality = 'excellent'; document.querySelectorAll('.sleep-option').forEach(o => o.classList.remove('selected')); event.currentTarget.classList.add('selected');">
+                    <div class="sleep-emoji">😴</div>
+                    <div style="font-size: 0.85em;">Excellent</div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="saveSleep()">Enregistrer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="water-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('water-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Hydratation</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9em;">
+                Objectif: 4L/jour (16 verres de 250ml). Crucial avec créatine.
+            </p>
+            <div class="water-tracker" id="water-tracker"></div>
+            <div style="text-align: center; margin-top: 20px; padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 12px;">
+                <div style="font-size: 0.9em; color: var(--text-secondary); margin-bottom: 5px;">Consommé aujourd'hui</div>
+                <div style="font-size: 2.5em; font-weight: 800; color: var(--accent-blue);" id="water-total">0L</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="badges-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('badges-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Badges de progression</h2>
+            <div class="badges-grid" id="badges-grid"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="energy-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('energy-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Niveau d'énergie</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9em;">
+                Évalue ton énergie aujourd'hui. Si souvent bas, ton déficit est peut-être trop agressif.
+            </p>
+            <input type="range" id="energy-slider" class="energy-slider" min="1" max="10" value="5" 
+                   oninput="updateEnergySliderDisplay(this.value)">
+            <div class="energy-value" id="energy-slider-value">5</div>
+            <div style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;" id="energy-label">Normal</div>
+            <button class="btn-primary" onclick="saveEnergy()">Enregistrer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="weight-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('weight-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Poids - Jour <span id="weight-modal-day">--</span></h2>
+            <input type="number" id="weight-input" step="0.1" placeholder="Poids en kg">
+            <button class="btn-primary" onclick="saveWeight()">Enregistrer</button>
+            <div class="chart-container" id="weight-chart-container" style="display: none; margin-top: 20px;">
+                <canvas id="weightChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="day-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('day-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Modifier le jour</h2>
+            <input type="number" id="day-input" min="1" max="90" placeholder="Jour (1-90)">
+            <button class="btn-primary" onclick="saveDay()">Enregistrer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="bodyfat-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('bodyfat-modal')">×</button>
+            <h2 style="margin-bottom: 15px; font-size: 1.3em;">Masse Grasse</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9em;">Formule Navy (précision ±3%)</p>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Tour de cou (cm)</label>
+                <input type="number" id="neck-input" step="0.1" placeholder="Ex: 38">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Tour de taille (cm)</label>
+                <input type="number" id="waist-input" step="0.1" placeholder="Ex: 95">
+            </div>
+            <div style="margin-bottom: 15px;" id="hip-input-container">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Tour de hanches (cm)</label>
+                <input type="number" id="hip-input" step="0.1" placeholder="Ex: 100">
+            </div>
+            <button class="btn-primary" onclick="calculateBodyFat()">Calculer</button>
+            <div id="bodyfat-result" style="display: none; margin-top: 20px; padding: 20px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; text-align: center;">
+                <div style="font-size: 3em; font-weight: 800; color: var(--accent-blue);" id="bodyfat-value">--</div>
+                <div style="color: var(--text-secondary); margin-top: 10px;">Masse grasse estimée</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="measurements-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('measurements-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Mensurations</h2>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Bras (cm)</label>
+                <input type="number" id="arm-input" step="0.1" placeholder="Tour de bras">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Poitrine (cm)</label>
+                <input type="number" id="chest-input" step="0.1" placeholder="Tour de poitrine">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Taille (cm)</label>
+                <input type="number" id="waist-measure-input" step="0.1" placeholder="Tour de taille">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Cuisses (cm)</label>
+                <input type="number" id="thigh-input" step="0.1" placeholder="Tour de cuisse">
+            </div>
+            <button class="btn-primary" onclick="saveMeasurements()">Enregistrer</button>
+            <div id="measurements-history" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="rm-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('rm-modal')">×</button>
+            <h2 style="margin-bottom: 15px; font-size: 1.3em;">Calculateur 1RM</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9em;">
+                Calcule ta charge max et les % recommandés
+            </p>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Exercice</label>
+                <select id="rm-exercise">
+                    <option value="bench">Développé couché</option>
+                    <option value="squat">Squat</option>
+                    <option value="deadlift">Soulevé de terre</option>
+                    <option value="military">Développé militaire</option>
+                </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Poids (kg)</label>
+                    <input type="number" id="rm-weight" step="2.5" placeholder="80">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Reps</label>
+                    <input type="number" id="rm-reps" min="1" max="12" placeholder="8">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="calculateRM()">Calculer</button>
+            <div id="rm-result" style="display: none; margin-top: 20px;">
+                <div style="text-align: center; padding: 20px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; margin-bottom: 15px;">
+                    <div style="font-size: 0.9em; color: var(--text-secondary); margin-bottom: 5px;">Ton 1RM estimé</div>
+                    <div style="font-size: 2.5em; font-weight: 800; color: var(--accent-green);" id="rm-value">--</div>
+                </div>
+                <div style="display: grid; gap: 10px;">
+                    <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <span style="font-size: 0.9em;">90% (Force max)</span>
+                        <strong id="rm-90">--</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <span style="font-size: 0.9em;">80% (Force)</span>
+                        <strong id="rm-80">--</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <span style="font-size: 0.9em;">70% (Hypertrophie)</span>
+                        <strong id="rm-70">--</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <span style="font-size: 0.9em;">60% (Volume)</span>
+                        <strong id="rm-60">--</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="info-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('info-modal')">×</button>
+            <h2 id="info-title" style="margin-bottom: 15px; font-size: 1.3em;"></h2>
+            <div id="info-content" style="line-height: 1.8; font-size: 0.95em;"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="photos-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('photos-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Photos Avant/Après</h2>
+            <div style="margin-bottom: 20px;">
+                <h4 style="margin-bottom: 10px;">Photo Avant</h4>
+                <div class="photo-upload" id="photo-before" onclick="uploadPhoto('before')">
+                    <i class="fas fa-camera" style="font-size: 2.5em; margin-bottom: 10px; opacity: 0.5;"></i>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">Tap pour ajouter</p>
+                    <img id="preview-before" class="photo-preview" style="display: none;">
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 10px;">Photo Après (Jour <span id="after-day">--</span>)</h4>
+                <div class="photo-upload" id="photo-after" onclick="uploadPhoto('after')">
+                    <i class="fas fa-camera" style="font-size: 2.5em; margin-bottom: 10px; opacity: 0.5;"></i>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">Tap pour ajouter</p>
+                    <img id="preview-after" class="photo-preview" style="display: none;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="progress-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="close-btn" onclick="hideModal('progress-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Progression</h2>
+            <div class="chart-container">
+                <canvas id="progressChart"></canvas>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 12px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: center;">
+                    <div>
+                        <div style="font-size: 0.8em; color: var(--text-secondary);">Perte totale</div>
+                        <div style="font-size: 1.8em; font-weight: 800; color: var(--accent-green);" id="total-loss">--</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8em; color: var(--text-secondary);">Reste</div>
+                        <div style="font-size: 1.8em; font-weight: 800; color: var(--accent-blue);" id="remaining">--</div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding: 15px; background: rgba(245, 158, 11, 0.1); border-radius: 12px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: center;">
+                    <div>
+                        <div style="font-size: 0.8em; color: var(--text-secondary);">Perte/semaine</div>
+                        <div style="font-size: 1.5em; font-weight: 800; color: var(--accent-orange);" id="weekly-loss">--</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8em; color: var(--text-secondary);">Rythme</div>
+                        <div style="font-size: 1.5em; font-weight: 800;" id="pace-indicator">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="more-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('more-modal')">×</button>
+            <h2 style="margin-bottom: 20px; font-size: 1.3em;">Plus d'options</h2>
+            <button class="btn-secondary" onclick="exportData()" style="width: 100%; justify-content: center; margin-bottom: 10px;">
+                <i class="fas fa-download"></i> Exporter données
+            </button>
+            <button class="btn-secondary" onclick="importData()" style="width: 100%; justify-content: center; margin-bottom: 10px;">
+                <i class="fas fa-upload"></i> Importer données
+            </button>
+            <button class="btn-secondary" onclick="showFCMCalculator()" style="width: 100%; justify-content: center; margin-bottom: 10px;">
+                <i class="fas fa-heartbeat"></i> Calculer FCM
+            </button>
+            <div class="warning-box" style="margin-top: 20px;">
+                <h4>Sauvegarde automatique</h4>
+                <p style="font-size: 0.9em; line-height: 1.6;">Tes données sont sauvegardées automatiquement. Exporte régulièrement pour backup.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="fcm-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('fcm-modal')">×</button>
+            <h2 style="margin-bottom: 15px; font-size: 1.3em;">FCM - Zone Cardio</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9em;">
+                Formule: 220 - ton âge = FCM
+            </p>
+            <div id="fcm-result" style="padding: 20px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; text-align: center;">
+                <div style="font-size: 0.9em; color: var(--text-secondary); margin-bottom: 5px;">Ta FCM</div>
+                <div style="font-size: 2.5em; font-weight: 800; color: var(--accent-green);" id="fcm-value">--</div>
+                <div style="font-size: 0.85em; color: var(--text-secondary); margin-top: 10px;">bpm</div>
+            </div>
+            <div style="margin-top: 20px;">
+                <h4 style="margin-bottom: 15px;">Zones d'entraînement</h4>
+                <div style="display: grid; gap: 10px;">
+                    <div style="padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span style="font-size: 0.9em;">Zone 2 (65-75%)</span>
+                            <strong id="zone2-range">--</strong>
+                        </div>
+                        <div style="font-size: 0.8em; color: var(--text-secondary);">Cardio longue durée</div>
+                    </div>
+                    <div style="padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span style="font-size: 0.9em;">Zone 4-5 (85-95%)</span>
+                            <strong id="hiit-range">--</strong>
+                        </div>
+                        <div style="font-size: 0.8em; color: var(--text-secondary);">HIIT sprints</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="log-weight-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal('log-weight-modal')">×</button>
+            <h2 style="margin-bottom: 15px; font-size: 1.3em;">Logger Charge</h2>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Exercice</label>
+                <input type="text" id="log-exercise-name" readonly style="background: rgba(0,0,0,0.5);">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Poids (kg)</label>
+                    <input type="number" id="log-weight-value" step="2.5" placeholder="80">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em;">Reps</label>
+                    <input type="number" id="log-weight-reps" min="1" max="20" placeholder="8">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="saveExerciseWeight()">Enregistrer</button>
+        </div>
+    </div>
+
+    <input type="file" id="photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
+    
+    <script>
+        // TOUT LE CODE JAVASCRIPT DU FICHIER ORIGINAL (identique, je conserve exactement le même code)
+        let currentPhase = 1;
+        let currentDayIndex = 0;
+        let currentPhotoType = null;
+        let weightChart = null;
+        let progressChart = null;
+        let currentExerciseKey = null;
+        let selectedSleepQuality = null;
+        let restTimers = {};
+        
+        let userData = {
+            version: '5.0',
+            currentDay: 1,
+            currentWeight: 106,
+            startWeight: 106,
+            targetWeight: 90,
+            age: 30,
+            height: 175,
+            gender: 'male',
+            notes: {},
+            weights: [],
+            workoutsCompleted: 0,
+            exercisesCompleted: {},
+            bodyFat: null,
+            measurements: [],
+            oneRepMaxes: {},
+            photos: { before: null, after: null },
+            energyLevels: {},
+            lastWeightCheck: null,
+            sleepData: {},
+            waterIntake: {},
+            exerciseWeights: {},
+            streak: 0,
+            lastWorkoutDay: null,
+            badges: {}
+        };
+
+        const workoutData = {
+            1: {
+                0: [
+                    { name: 'Développé couché', details: '4 × 6', rest: '2-3min', tempo: '3-0-1-0', tips: 'Omoplates serrées' },
+                    { name: 'Développé militaire', details: '3 × 8', rest: '2min', tempo: '2-0-1-0', tips: 'Abdos contractés' },
+                    { name: 'Écartés inclinés', details: '3 × 12', rest: '1.5min', tempo: '3-1-1-0', tips: 'Étirement max' },
+                    { name: 'Élévations latérales', details: '4 × 15', rest: '1min', tempo: '1-1-2-0', tips: 'Coudes fléchis' },
+                    { name: 'Dips triceps', details: '3 × 10-12', rest: '1.5min', tempo: '2-0-2-0', tips: 'Descends 90°' }
+                ],
+                1: [
+                    { name: 'Squat arrière', details: '4 × 6', rest: '2-3min', tempo: '3-1-1-0', tips: 'Parallèle min' },
+                    { name: 'Soulevé de terre', details: '3 × 5', rest: '3min', tempo: '2-0-2-0', tips: 'Dos droit' },
+                    { name: 'Presse cuisses', details: '3 × 8', rest: '2min', tempo: '3-0-1-0', tips: 'Profond' },
+                    { name: 'Leg curl', details: '3 × 10', rest: '1.5min', tempo: '2-1-2-0', tips: 'Bassin plaqué' },
+                    { name: 'Mollets', details: '4 × 10', rest: '1min', tempo: '2-2-1-0', tips: 'Amplitude max' }
+                ],
+                2: [
+                    { name: 'Échauffement', details: '5min', rest: '-', tempo: '-', tips: 'Progressif' },
+                    { name: 'Zone 2', details: '45min @ 65-75%', rest: '-', tempo: '-', tips: 'Tu peux parler' },
+                    { name: 'Gainage', details: '3 × 30sec', rest: '1min', tempo: '-', tips: 'Corps aligné' }
+                ],
+                3: [
+                    { name: 'Rowing barre', details: '4 × 6', rest: '2-3min', tempo: '2-1-1-0', tips: 'Buste 45°' },
+                    { name: 'Tractions', details: '3 × 8', rest: '2min', tempo: '2-0-2-0', tips: 'Amplitude max' },
+                    { name: 'Tirage horizontal', details: '3 × 12', rest: '1.5min', tempo: '2-1-1-0', tips: 'Serre omoplates' },
+                    { name: 'Face pulls', details: '3 × 15', rest: '1min', tempo: '1-1-2-0', tips: 'Vers visage' },
+                    { name: 'Curl barre', details: '3 × 10', rest: '1min', tempo: '2-1-1-0', tips: 'Coudes fixes' }
+                ],
+                4: [
+                    { name: 'Presse cuisses', details: '4 × 12', rest: '1.5min', tempo: '3-0-1-0', tips: 'Volume' },
+                    { name: 'Fentes marchées', details: '3 × 10/jambe', rest: '1.5min', tempo: '2-0-2-0', tips: 'Genou aligné' },
+                    { name: 'RDL', details: '3 × 10', rest: '2min', tempo: '3-1-1-0', tips: 'Étire ischios' },
+                    { name: 'Leg extension', details: '3 × 15', rest: '1min', tempo: '2-1-2-0', tips: 'Contraction max' }
+                ],
+                5: [
+                    { name: 'HIIT vélo', details: '10 × 30/90', rest: '-', tempo: 'All-out', tips: 'Sprint max' },
+                    { name: 'Récup', details: '5min léger', rest: '-', tempo: '-', tips: 'Retour calme' }
+                ],
+                6: []
+            },
+            2: {
+                0: [
+                    { name: 'Développé incliné', details: '4 × 8', rest: '2min', tempo: '3-0-1-0', tips: 'Pecs sup' },
+                    { name: 'Développé haltères', details: '3 × 10', rest: '1.5min', tempo: '3-0-1-0', tips: 'Amplitude' },
+                    { name: 'Écartés machine', details: '3 × 12', rest: '1.5min', tempo: '3-1-1-0', tips: 'Isolation' },
+                    { name: 'Arnold press', details: '3 × 12', rest: '1.5min', tempo: '2-0-2-0', tips: 'Rotation' },
+                    { name: 'Extension triceps', details: '3 × 12', rest: '1min', tempo: '2-0-1-0', tips: 'Coudes fixes' }
+                ],
+                1: [
+                    { name: 'Squat', details: '4 × 8', rest: '2min', tempo: '3-1-1-0', tips: 'Quadriceps' },
+                    { name: 'Hip thrust', details: '4 × 10', rest: '2min', tempo: '2-1-1-0', tips: 'Serre fessiers' },
+                    { name: 'Leg curl', details: '3 × 12', rest: '1.5min', tempo: '2-1-2-0', tips: 'Ischios' },
+                    { name: 'Mollets', details: '4 × 12', rest: '1min', tempo: '2-2-1-0', tips: 'Amplitude' }
+                ],
+                2: [
+                    { name: 'Échauffement', details: '5min', rest: '-', tempo: '-', tips: 'Progressif' },
+                    { name: 'Zone 2', details: '60min @ 65-75%', rest: '-', tempo: '-', tips: 'Conversationnel' },
+                    { name: 'Étirements', details: '10min', rest: '-', tempo: '-', tips: 'Jambes+dos' }
+                ],
+                3: [
+                    { name: 'Tractions', details: '4 × 8', rest: '2min', tempo: '2-0-2-0', tips: 'Pronation' },
+                    { name: 'Rowing T-bar', details: '4 × 10', rest: '2min', tempo: '2-1-1-0', tips: 'Buste stable' },
+                    { name: 'Tirage large', details: '3 × 12', rest: '1.5min', tempo: '2-1-1-0', tips: 'Vers poitrine' },
+                    { name: 'Face pulls', details: '3 × 15', rest: '1min', tempo: '1-1-2-0', tips: 'Rotation ext' },
+                    { name: 'Curl haltères', details: '3 × 10', rest: '1min', tempo: '2-0-2-0', tips: 'Supination' }
+                ],
+                4: [
+                    { name: 'Développé couché', details: '3 × 6', rest: '3min', tempo: '3-0-1-0', tips: 'Lourd' },
+                    { name: 'Soulevé de terre', details: '3 × 5', rest: '3min', tempo: '2-0-X-0', tips: 'Explosif' },
+                    { name: 'Presse 45°', details: '4 × 12', rest: '2min', tempo: '3-0-1-0', tips: 'Profond' },
+                    { name: 'Fentes bulgares', details: '3 × 10/jambe', rest: '1.5min', tempo: '2-0-2-0', tips: 'Fessiers' }
+                ],
+                5: [
+                    { name: 'HIIT vélo', details: '12 × 30/60', rest: '-', tempo: 'All-out', tips: 'Max' },
+                    { name: 'Récup', details: '5min', rest: '-', tempo: '-', tips: 'Léger' }
+                ],
+                6: []
+            },
+            3: {
+                0: [
+                    { name: 'Développé couché', details: '4 × 6-8', rest: '3min', tempo: '3-0-X-0', tips: 'Explosif' },
+                    { name: 'Incliné haltères', details: '4 × 8-10', rest: '2min', tempo: '2-0-1-0', tips: 'Pecs sup' },
+                    { name: 'Dips lestés', details: '3 × 8-10', rest: '2min', tempo: '2-1-1-0', tips: 'Penché' },
+                    { name: 'Militaire', details: '3 × 10', rest: '1.5min', tempo: '2-0-1-0', tips: 'Strict' },
+                    { name: 'Latérales', details: '3 × 12-15', rest: '1min', tempo: '1-1-2-0', tips: 'Contrôle' }
+                ],
+                1: [
+                    { name: 'Tractions lestées', details: '4 × 6-8', rest: '3min', tempo: '2-0-2-0', tips: 'Amplitude' },
+                    { name: 'Rowing barre', details: '4 × 8', rest: '2min', tempo: '2-1-1-0', tips: 'Bas abdos' },
+                    { name: 'Tirage horizontal', details: '3 × 10', rest: '1.5min', tempo: '2-1-1-0', tips: 'Omoplates' },
+                    { name: 'Rowing haltère', details: '3 × 10/bras', rest: '1.5min', tempo: '2-1-1-0', tips: 'Coude haut' },
+                    { name: 'Curl barre', details: '3 × 10', rest: '1min', tempo: '2-0-2-0', tips: 'Supination' }
+                ],
+                2: [
+                    { name: 'Squat', details: '4 × 6-8', rest: '3min', tempo: '3-1-X-0', tips: 'Explosif' },
+                    { name: 'Soulevé', details: '3 × 5-6', rest: '3min', tempo: '2-0-X-0', tips: 'Puissance' },
+                    { name: 'Presse', details: '3 × 10-12', rest: '2min', tempo: '3-0-1-0', tips: 'Profond' },
+                    { name: 'Bulgares', details: '3 × 10/jambe', rest: '1.5min', tempo: '2-0-2-0', tips: 'Équilibre' },
+                    { name: 'Leg curl', details: '3 × 12', rest: '1.5min', tempo: '2-1-2-0', tips: 'Ischios' }
+                ],
+                3: [
+                    { name: 'Rameur', details: '5min', rest: '-', tempo: '-', tips: 'Monte intensité' },
+                    { name: 'Circuit KB', details: '4 tours', rest: '1.5min', tempo: '-', tips: 'Swing+squat' },
+                    { name: 'Burpees', details: '4 × 15', rest: '1min', tempo: '-', tips: 'Constant' },
+                    { name: 'Box jumps', details: '4 × 10', rest: '1min', tempo: '-', tips: 'Souple' }
+                ],
+                4: [
+                    { name: 'Épaulé-jeté', details: '5 × 3', rest: '3min', tempo: 'Explosif', tips: 'Technique' },
+                    { name: 'Front squat', details: '4 × 5', rest: '2min', tempo: '2-0-X-0', tips: 'Buste droit' },
+                    { name: 'Push press', details: '3 × 6', rest: '2min', tempo: 'Explosif', tips: 'Jambes' },
+                    { name: 'Sprint', details: '6 × 15sec', rest: '45sec', tempo: 'All-out', tips: 'Max' }
+                ],
+                5: [
+                    { name: 'HIIT vélo', details: '15 × 20/40', rest: '-', tempo: 'Max', tips: 'Sprint' },
+                    { name: 'Récup active', details: '10min', rest: '-', tempo: '-', tips: 'Léger' }
+                ],
+                6: []
+            }
+        };
+
+        const nutritionData = {
+            1: {
+                meals: [
+                    { name: '12h - Rupture jeûne', foods: '3 œufs + 80g avoine + banane', calories: 520 },
+                    { name: '16h - Pré-training', foods: '30g whey + pomme', calories: 280 },
+                    { name: '19h30 - Post-training', foods: '200g poulet + 100g riz + légumes', calories: 680 },
+                    { name: '20h - Dessert', foods: 'Fromage blanc + protéine', calories: 180 }
+                ]
+            },
+            2: {
+                meals: [
+                    { name: '12h - Rupture jeûne', foods: '200g poulet + 100g riz', calories: 500 },
+                    { name: '16h - Pré-training', foods: '30g whey + banane', calories: 230 },
+                    { name: '19h30 - Post-training', foods: '200g saumon + patate douce', calories: 650 },
+                    { name: '20h - Collation', foods: 'Fromage blanc + noix', calories: 200 }
+                ]
+            },
+            3: {
+                meals: [
+                    { name: '12h - Rupture jeûne', foods: '4 blancs + 2 œufs + pain complet', calories: 420 },
+                    { name: '16h - Pré-training', foods: '25g whey + café', calories: 180 },
+                    { name: '19h30 - Post-training', foods: '200g cabillaud + légumes', calories: 480 },
+                    { name: '20h - Collation', foods: 'Fromage blanc 0%', calories: 120 }
+                ]
+            }
+        };
+
+        const macroData = {
+            1: { protein: 180, carbs: 250, fats: 70 },
+            2: { protein: 190, carbs: 220, fats: 65 },
+            3: { protein: 200, carbs: 180, fats: 60 }
+        };
+
+        const badgeDefinitions = {
+            first_step: { icon: '🎯', name: 'Premier Pas', desc: 'Complète ta première séance', unlocked: false },
+            warrior: { icon: '⚔️', name: 'Guerrier', desc: '10 séances complétées', unlocked: false },
+            spartan: { icon: '🛡️', name: 'Spartiate', desc: '30 séances complétées', unlocked: false },
+            consistent: { icon: '🔥', name: 'Consistant', desc: '7 jours de streak', unlocked: false },
+            unstoppable: { icon: '💪', name: 'Inarrêtable', desc: '30 jours de streak', unlocked: false },
+            hydrated: { icon: '💧', name: 'Hydraté', desc: '7 jours à 4L+', unlocked: false },
+            sleeper: { icon: '😴', name: 'Dormeur Pro', desc: '7 jours à 8h+', unlocked: false },
+            strong: { icon: '🏋️', name: 'Force Brute', desc: 'Atteins 100kg au bench', unlocked: false },
+            transformer: { icon: '🦸', name: 'Transformation', desc: 'Perds 10kg', unlocked: false },
+            champion: { icon: '👑', name: 'Champion', desc: 'Atteins ton objectif', unlocked: false }
+        };
+
+        function isDeloadWeek() {
+            const weekNum = Math.ceil(userData.currentDay / 7);
+            return weekNum === 4 || weekNum === 8 || weekNum === 12;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function completeSetup() {
+            const weight = parseFloat(document.getElementById('setup-weight').value);
+            const target = parseFloat(document.getElementById('setup-target').value);
+            const age = parseInt(document.getElementById('setup-age').value);
+            const height = parseInt(document.getElementById('setup-height').value);
+            const gender = document.getElementById('setup-gender').value;
+            const day = parseInt(document.getElementById('setup-day').value);
+            
+            if (!weight || !target || !age || !height || !day) {
+                showToast('Remplis tous les champs', 'error');
+                return;
+            }
+            
+            const weeklyLoss = ((weight - target) / 90) * 7;
+            if (weeklyLoss > 1.2) {
+                showToast('Attention: Objectif trop agressif (>1kg/sem)', 'warning');
+            }
+            
+            userData.startWeight = weight;
+            userData.currentWeight = weight;
+            userData.targetWeight = target;
+            userData.age = age;
+            userData.height = height;
+            userData.gender = gender;
+            userData.currentDay = day;
+            userData.weights.push({ day: day, weight: weight, date: new Date().toISOString() });
+            
+            currentPhase = Math.ceil(day / 30);
+            
+            saveData();
+            hideModal('setup-modal');
+            updateDisplay();
+            renderExercises(0);
+            renderMeals();
+            showToast('Programme démarré 🚀', 'success');
+            checkHealthStatus();
+        }
+
+        function updateDisplay() {
+            document.getElementById('current-day').textContent = userData.currentDay || '--';
+            document.getElementById('current-weight').textContent = userData.currentWeight ? userData.currentWeight.toFixed(1) : '--';
+            document.getElementById('header-start').textContent = userData.startWeight || '--';
+            document.getElementById('header-target').textContent = userData.targetWeight || '--';
+            document.getElementById('body-fat').textContent = userData.bodyFat ? userData.bodyFat.toFixed(1) + '%' : '--';
+            document.getElementById('after-day').textContent = userData.currentDay || '--';
+            
+            const progress = ((userData.currentDay || 0) / 90) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const notes = document.getElementById('daily-notes');
+            if (notes && userData.notes[userData.currentDay]) {
+                notes.value = userData.notes[userData.currentDay];
+            }
+            
+            updateWeightAverage();
+            updateEnergyDisplay();
+            updateSleepDisplay();
+            updateWaterDisplay();
+            updateCalories();
+            updateMacros();
+            updateStreak();
+            updateBadges();
+            checkHealthStatus();
+            updateDeloadIndicator();
+        }
+
+        function updateDeloadIndicator() {
+            const tabs = document.querySelectorAll('.phase-tab');
+            tabs.forEach(tab => tab.classList.remove('deload'));
+            
+            if (isDeloadWeek()) {
+                tabs.forEach(tab => {
+                    if (tab.classList.contains('active')) {
+                        tab.classList.add('deload');
+                    }
+                });
+            }
+        }
+
+        function updateWeightAverage() {
+            if (userData.weights.length >= 7) {
+                const recent7 = userData.weights.slice(-7);
+                const avg = recent7.reduce((sum, w) => sum + w.weight, 0) / recent7.length;
+            }
+        }
+
+        function updateStreak() {
+            if (userData.streak > 0) {
+                document.getElementById('streak-display').style.display = 'block';
+                document.getElementById('streak-count').textContent = userData.streak;
+            } else {
+                document.getElementById('streak-display').style.display = 'none';
+            }
+        }
+
+        function updateBadges() {
+            let unlockedCount = 0;
+            Object.keys(badgeDefinitions).forEach(key => {
+                if (userData.badges[key]) {
+                    badgeDefinitions[key].unlocked = true;
+                    unlockedCount++;
+                }
+            });
+            
+            document.getElementById('badges-count').textContent = `${unlockedCount}/10`;
+            
+            const newUnlocked = unlockedCount > (Object.keys(userData.badges).length - 1);
+            if (newUnlocked) {
+                document.getElementById('badge-indicator').style.display = 'block';
+            }
+        }
+
+        function checkBadges() {
+            const newBadges = [];
+            
+            if (userData.workoutsCompleted >= 1 && !userData.badges.first_step) {
+                userData.badges.first_step = true;
+                newBadges.push('🎯 Premier Pas débloqué');
+            }
+            
+            if (userData.workoutsCompleted >= 10 && !userData.badges.warrior) {
+                userData.badges.warrior = true;
+                newBadges.push('⚔️ Guerrier débloqué');
+            }
+            
+            if (userData.workoutsCompleted >= 30 && !userData.badges.spartan) {
+                userData.badges.spartan = true;
+                newBadges.push('🛡️ Spartiate débloqué');
+            }
+            
+            if (userData.streak >= 7 && !userData.badges.consistent) {
+                userData.badges.consistent = true;
+                newBadges.push('🔥 Consistant débloqué');
+            }
+            
+            if (userData.streak >= 30 && !userData.badges.unstoppable) {
+                userData.badges.unstoppable = true;
+                newBadges.push('💪 Inarrêtable débloqué');
+            }
+            
+            const recentWater = Object.keys(userData.waterIntake).slice(-7).filter(day => 
+                (userData.waterIntake[day] || 0) >= 16
+            );
+            if (recentWater.length >= 7 && !userData.badges.hydrated) {
+                userData.badges.hydrated = true;
+                newBadges.push('💧 Hydraté débloqué');
+            }
+            
+            const recentSleep = Object.keys(userData.sleepData).slice(-7).filter(day => 
+                (userData.sleepData[day]?.hours || 0) >= 8
+            );
+            if (recentSleep.length >= 7 && !userData.badges.sleeper) {
+                userData.badges.sleeper = true;
+                newBadges.push('😴 Dormeur Pro débloqué');
+            }
+            
+            if (userData.oneRepMaxes.bench?.value >= 100 && !userData.badges.strong) {
+                userData.badges.strong = true;
+                newBadges.push('🏋️ Force Brute débloqué');
+            }
+            
+            const weightLoss = userData.startWeight - userData.currentWeight;
+            if (weightLoss >= 10 && !userData.badges.transformer) {
+                userData.badges.transformer = true;
+                newBadges.push('🦸 Transformation débloqué');
+            }
+            
+            if (userData.currentWeight <= userData.targetWeight && !userData.badges.champion) {
+                userData.badges.champion = true;
+                newBadges.push('👑 Champion débloqué');
+            }
+            
+            if (newBadges.length > 0) {
+                newBadges.forEach(badge => showToast(badge, 'success'));
+                updateBadges();
+            }
+        }
+
+        function showBadgesModal() {
+            const grid = document.getElementById('badges-grid');
+            grid.innerHTML = '';
+            
+            Object.keys(badgeDefinitions).forEach(key => {
+                const badge = badgeDefinitions[key];
+                const isUnlocked = userData.badges[key] || false;
+                
+                grid.innerHTML += `
+                    <div class="badge-item ${isUnlocked ? 'unlocked' : 'locked'}">
+                        <div class="badge-icon">${badge.icon}</div>
+                        <div class="badge-name">${badge.name}</div>
+                        <div class="badge-desc">${badge.desc}</div>
+                    </div>
+                `;
+            });
+            
+            showModal('badges-modal');
+            userData.badges = {...userData.badges};
+            document.getElementById('badge-indicator').style.display = 'none';
+        }
+
+        function updateEnergyDisplay() {
+            const energy = userData.energyLevels[userData.currentDay];
+            const display = document.getElementById('energy-display');
+            
+            if (energy) {
+                display.textContent = energy + '/10';
+                if (energy <= 3) {
+                    display.style.color = 'var(--accent-red)';
+                } else if (energy <= 6) {
+                    display.style.color = 'var(--accent-orange)';
+                } else {
+                    display.style.color = 'var(--accent-green)';
+                }
+            } else {
+                display.textContent = '--';
+            }
+        }
+
+        function updateSleepDisplay() {
+            const sleep = userData.sleepData[userData.currentDay];
+            const display = document.getElementById('sleep-display');
+            
+            if (sleep) {
+                display.textContent = sleep.hours + 'h';
+                if (sleep.hours < 7) {
+                    display.style.color = 'var(--accent-red)';
+                } else if (sleep.hours < 8) {
+                    display.style.color = 'var(--accent-orange)';
+                } else {
+                    display.style.color = 'var(--accent-green)';
+                }
+            } else {
+                display.textContent = '--';
+                display.style.color = 'var(--accent-blue)';
+            }
+        }
+
+        function updateWaterDisplay() {
+            const glasses = userData.waterIntake[userData.currentDay] || 0;
+            const liters = (glasses * 0.25).toFixed(1);
+            document.getElementById('water-display').textContent = liters + 'L';
+        }
+
+        function checkHealthStatus() {
+            const container = document.getElementById('health-alert-container');
+            container.innerHTML = '';
+            
+            const bmr = userData.gender === 'male' 
+                ? 10 * userData.currentWeight + 6.25 * userData.height - 5 * userData.age + 5
+                : 10 * userData.currentWeight + 6.25 * userData.height - 5 * userData.age - 161;
+            
+            const tdee = bmr * 1.55;
+            const deficit = currentPhase === 1 ? 300 : currentPhase === 2 ? 400 : 500;
+            const targetCalories = tdee - deficit;
+            
+            if (targetCalories < bmr) {
+                container.innerHTML += `
+                    <div class="warning-box">
+                        <h4>⚠️ Déficit trop agressif</h4>
+                        <p style="font-size: 0.9em; line-height: 1.6;">Ton apport calorique (${Math.round(targetCalories)}kcal) est sous ton métabolisme de base (${Math.round(bmr)}kcal). Risque: ralentissement métabolique, fatigue extrême, perte musculaire. AUGMENTE tes calories.</p>
+                    </div>
+                `;
+            }
+            
+            const recentEnergy = Object.keys(userData.energyLevels)
+                .slice(-7)
+                .map(k => userData.energyLevels[k])
+                .filter(v => v !== undefined);
+            
+            if (recentEnergy.length >= 3) {
+                const avgEnergy = recentEnergy.reduce((a, b) => a + b, 0) / recentEnergy.length;
+                if (avgEnergy < 4) {
+                    container.innerHTML += `
+                        <div class="warning-box">
+                            <h4>⚠️ Énergie basse</h4>
+                            <p style="font-size: 0.9em; line-height: 1.6;">Ton énergie moyenne est ${avgEnergy.toFixed(1)}/10. Ton déficit est trop agressif. Augmente tes calories de 200kcal ou ajoute un jour de repos.</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            if (userData.weights.length >= 7) {
+                const recent = userData.weights.slice(-7);
+                const weekLoss = recent[0].weight - recent[recent.length - 1].weight;
+                if (weekLoss > 1) {
+                    container.innerHTML += `
+                        <div class="warning-box">
+                            <h4>⚠️ Perte trop rapide</h4>
+                            <p style="font-size: 0.9em; line-height: 1.6;">Tu as perdu ${weekLoss.toFixed(1)}kg cette semaine. Limite saine: 0.5-1kg/sem. Risques: perte musculaire, fatigue, ralentissement métabolique. AUGMENTE tes calories de 200-300kcal.</p>
+                        </div>
+                    `;
+                }
+                
+                if (weekLoss < 0.3 && weekLoss > -0.1) {
+                    container.innerHTML += `
+                        <div class="info-box">
+                            <h4>💡 Perte lente</h4>
+                            <p style="font-size: 0.9em; line-height: 1.6;">Perte de ${weekLoss.toFixed(1)}kg cette semaine. Si <0.3kg pendant 2 semaines: augmente cardio 15min ou réduis 100kcal.</p>
+                        </div>
+                    `;
+                }
+                
+                if (weekLoss < -0.2) {
+                    container.innerHTML += `
+                        <div class="warning-box">
+                            <h4>⚠️ Prise de poids</h4>
+                            <p style="font-size: 0.9em; line-height: 1.6;">Tu as pris ${Math.abs(weekLoss).toFixed(1)}kg cette semaine. Vérifie ton suivi calorique ou réduis 200kcal si répété 2 semaines.</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            if (userData.weights.length >= 14) {
+                const lastTwo = userData.weights.slice(-14);
+                const week1Avg = lastTwo.slice(0, 7).reduce((a, b) => a + b.weight, 0) / 7;
+                const week2Avg = lastTwo.slice(7).reduce((a, b) => a + b.weight, 0) / 7;
+                if (Math.abs(week1Avg - week2Avg) < 0.3) {
+                    container.innerHTML += `
+                        <div class="info-box">
+                            <h4>💡 Plateau détecté</h4>
+                            <p style="font-size: 0.9em; line-height: 1.6;">Ton poids stagne depuis 2 semaines. Solutions: augmente cardio 15min, réduis 100kcal, ou fais un refeed (1 jour maintenance).</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            const recentSleep = Object.keys(userData.sleepData).slice(-7);
+            const badSleep = recentSleep.filter(day => (userData.sleepData[day]?.hours || 0) < 7);
+            if (badSleep.length >= 4) {
+                container.innerHTML += `
+                    <div class="warning-box">
+                        <h4>⚠️ Sommeil insuffisant</h4>
+                        <p style="font-size: 0.9em; line-height: 1.6;">${badSleep.length} jours/7 avec <7h de sommeil. Le sommeil = 50% de tes résultats. Vise 7-9h pour récupération et perte de graisse optimales.</p>
+                    </div>
+                `;
+            }
+            
+            const waterToday = userData.waterIntake[userData.currentDay] || 0;
+            if (waterToday < 12 && userData.currentDay > 1) {
+                container.innerHTML += `
+                    <div class="info-box">
+                        <h4>💧 Hydratation</h4>
+                        <p style="font-size: 0.9em; line-height: 1.6;">Tu as bu ${(waterToday * 0.25).toFixed(1)}L aujourd'hui. Objectif: 4L (16 verres). Crucial avec créatine pour éviter crampes et optimiser perfs.</p>
+                    </div>
+                `;
+            }
+            
+            if (isDeloadWeek()) {
+                container.innerHTML += `
+                    <div class="success-box">
+                        <h4>🎯 Semaine DELOAD</h4>
+                        <p style="font-size: 0.9em; line-height: 1.6;">Réduis le volume de 40% cette semaine. Garde les charges, mais fais moins de séries. Permet récupération complète et prévient blessures.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function updateCalories() {
+            if (!userData.age || !userData.height || !userData.currentWeight) return;
+            
+            const bmr = userData.gender === 'male' 
+                ? 10 * userData.currentWeight + 6.25 * userData.height - 5 * userData.age + 5
+                : 10 * userData.currentWeight + 6.25 * userData.height - 5 * userData.age - 161;
+            
+            const tdee = bmr * 1.55;
+            const deficit = currentPhase === 1 ? 300 : currentPhase === 2 ? 400 : 500;
+            const targetCalories = Math.round(tdee - deficit);
+            
+            document.getElementById('calorie-display').textContent = `${targetCalories} kcal/jour`;
+        }
+
+        function updateMacros() {
+            const macros = macroData[currentPhase];
+            document.getElementById('protein-value').textContent = macros.protein + 'g';
+            document.getElementById('carbs-value').textContent = macros.carbs + 'g';
+            document.getElementById('fats-value').textContent = macros.fats + 'g';
+        }
+
+        function selectPhase(phase) {
+            currentPhase = phase;
+            document.querySelectorAll('.phase-tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i + 1 === phase);
+            });
+            renderExercises(currentDayIndex);
+            renderMeals();
+            updateCalories();
+            updateMacros();
+            updateDeloadIndicator();
+        }
+
+        function selectDay(dayIndex) {
+            currentDayIndex = dayIndex;
+            document.querySelectorAll('.workout-day').forEach((day, i) => {
+                day.classList.toggle('active', i === dayIndex);
+            });
+            renderExercises(dayIndex);
+        }
+
+        function renderExercises(dayIndex) {
+            const exercises = workoutData[currentPhase][dayIndex];
+            const list = document.getElementById('exercise-list');
+            const dayNames = ['Push', 'Legs', 'Zone 2', 'Pull', 'Legs 2', 'HIIT', 'Repos'];
+            
+            document.getElementById('workout-title').textContent = dayNames[dayIndex];
+            
+            if (!exercises || exercises.length === 0) {
+                list.innerHTML = '<p style="text-align: center; padding: 30px; color: var(--text-secondary); font-size: 0.95em;">Repos - Récupère bien 😴</p>';
+                return;
+            }
+            
+            list.innerHTML = exercises.map((ex, i) => {
+                const key = `${currentPhase}-${dayIndex}-${i}`;
+                const checked = userData.exercisesCompleted[key] || false;
+                const weightData = userData.exerciseWeights[`${ex.name}-${currentPhase}`];
+                const lastWeight = weightData ? weightData[weightData.length - 1] : null;
+                
+                return `
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <div class="exercise-check ${checked ? 'checked' : ''}" 
+                                 onclick="toggleExercise('${key}')"></div>
+                            <div class="exercise-name">${ex.name}</div>
+                        </div>
+                        <div style="font-size: 0.85em; color: var(--text-secondary); margin-left: 44px; margin-bottom: 5px;">
+                            ${ex.details} | Repos: ${ex.rest}
+                        </div>
+                        ${ex.tempo && ex.tempo !== '-' ? `<div style="font-size: 0.8em; color: var(--accent-orange); margin-left: 44px; font-weight: 600; background: rgba(245, 158, 11, 0.1); padding: 3px 10px; border-radius: 15px; display: inline-block; margin-bottom: 5px;">
+                            Tempo: ${ex.tempo}
+                        </div>` : ''}
+                        ${ex.tips ? `<div style="font-size: 0.8em; color: var(--accent-green); margin-left: 44px; font-style: italic; background: rgba(16, 185, 129, 0.1); padding: 6px 10px; border-radius: 8px; border-left: 3px solid var(--accent-green);">
+                            💡 ${ex.tips}
+                        </div>` : ''}
+                        ${lastWeight ? `<div class="weight-history">Dernière: ${lastWeight.weight}kg × ${lastWeight.reps}</div>` : ''}
+                        <div class="exercise-meta">
+                            <button class="log-weight-btn" onclick="showLogWeightModal('${key}', '${ex.name}')">
+                                <i class="fas fa-plus"></i> Logger charge
+                            </button>
+                            ${ex.rest !== '-' ? `<button class="log-weight-btn" onclick="startRestTimer('${key}', '${ex.rest}')">
+                                <i class="fas fa-clock"></i> Timer
+                            </button>` : ''}
+                        </div>
+                        <div id="timer-${key}" style="display: none;" class="rest-timer">
+                            <span class="timer-display" id="display-${key}">0:00</span>
+                            <button class="timer-btn" onclick="stopRestTimer('${key}')">Stop</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleExercise(key) {
+            userData.exercisesCompleted[key] = !userData.exercisesCompleted[key];
+            saveData();
+            renderExercises(currentDayIndex);
+        }
+
+        function markWorkoutComplete() {
+            userData.workoutsCompleted++;
+            
+            if (userData.lastWorkoutDay === userData.currentDay - 1) {
+                userData.streak++;
+            } else if (userData.lastWorkoutDay !== userData.currentDay) {
+                userData.streak = 1;
+            }
+            
+            userData.lastWorkoutDay = userData.currentDay;
+            
+            saveData();
+            updateDisplay();
+            checkBadges();
+            showToast('Séance terminée 🎉', 'success');
+        }
+
+        function renderMeals() {
+            const meals = nutritionData[currentPhase].meals;
+            const list = document.getElementById('meal-list');
+            
+            list.innerHTML = meals.map(meal => `
+                <div style="background: var(--glass-bg); border-radius: 12px; padding: 15px; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="color: var(--accent-green); margin-bottom: 5px; font-size: 0.95em;">${meal.name}</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.85em;">${meal.foods}</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #10b981, #3b82f6); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 700; font-size: 0.9em;">
+                        ${meal.calories}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startRestTimer(key, restTime) {
+            const timerDiv = document.getElementById(`timer-${key}`);
+            const displaySpan = document.getElementById(`display-${key}`);
+            
+            timerDiv.style.display = 'flex';
+            
+            let seconds = parseInt(restTime.replace(/[^0-9]/g, '')) * 60;
+            if (restTime.includes('.5')) {
+                seconds += 30;
+            }
+            
+            restTimers[key] = setInterval(() => {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                displaySpan.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds === 0) {
+                    clearInterval(restTimers[key]);
+                    showToast('Repos terminé!', 'success');
+                    timerDiv.style.display = 'none';
+                }
+                
+                seconds--;
+            }, 1000);
+        }
+
+        function stopRestTimer(key) {
+            if (restTimers[key]) {
+                clearInterval(restTimers[key]);
+                delete restTimers[key];
+            }
+            document.getElementById(`timer-${key}`).style.display = 'none';
+        }
+
+        function showLogWeightModal(key, exerciseName) {
+            currentExerciseKey = exerciseName;
+            document.getElementById('log-exercise-name').value = exerciseName;
+            document.getElementById('log-weight-value').value = '';
+            document.getElementById('log-weight-reps').value = '';
+            showModal('log-weight-modal');
+        }
+
+        function saveExerciseWeight() {
+            const weight = parseFloat(document.getElementById('log-weight-value').value);
+            const reps = parseInt(document.getElementById('log-weight-reps').value);
+            
+            if (!weight || !reps) {
+                showToast('Remplis tous les champs', 'error');
+                return;
+            }
+            
+            const key = `${currentExerciseKey}-${currentPhase}`;
+            if (!userData.exerciseWeights[key]) {
+                userData.exerciseWeights[key] = [];
+            }
+            
+            userData.exerciseWeights[key].push({
+                weight: weight,
+                reps: reps,
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            hideModal('log-weight-modal');
+            renderExercises(currentDayIndex);
+            showToast('Charge enregistrée 💪', 'success');
+        }
+
+        function showSleepModal() {
+            document.getElementById('sleep-day').textContent = userData.currentDay;
+            const sleep = userData.sleepData[userData.currentDay];
+            if (sleep) {
+                document.getElementById('sleep-hours').value = sleep.hours;
+            } else {
+                document.getElementById('sleep-hours').value = '';
+                selectedSleepQuality = null;
+                document.querySelectorAll('.sleep-option').forEach(opt => opt.classList.remove('selected'));
+            }
+            showModal('sleep-modal');
+        }
+
+        function saveSleep() {
+            const hours = parseFloat(document.getElementById('sleep-hours').value);
+            
+            if (!hours || !selectedSleepQuality) {
+                showToast('Remplis heures et qualité', 'error');
+                return;
+            }
+            
+            userData.sleepData[userData.currentDay] = {
+                hours: hours,
+                quality: selectedSleepQuality
+            };
+            
+            saveData();
+            updateDisplay();
+            checkBadges();
+            hideModal('sleep-modal');
+            showToast('Sommeil enregistré 😴', 'success');
+        }
+
+        function showWaterModal() {
+            const tracker = document.getElementById('water-tracker');
+            tracker.innerHTML = '';
+            
+            const current = userData.waterIntake[userData.currentDay] || 0;
+            
+            for (let i = 0; i < 16; i++) {
+                tracker.innerHTML += `
+                    <div class="water-glass ${i < current ? 'filled' : ''}" onclick="toggleWaterGlass(${i})">
+                        💧
+                    </div>
+                `;
+            }
+            
+            updateWaterTotal();
+            showModal('water-modal');
+        }
+
+        function toggleWaterGlass(index) {
+            const current = userData.waterIntake[userData.currentDay] || 0;
+            userData.waterIntake[userData.currentDay] = index + 1;
+            saveData();
+            updateDisplay();
+            checkBadges();
+            showWaterModal();
+        }
+
+        function updateWaterTotal() {
+            const glasses = userData.waterIntake[userData.currentDay] || 0;
+            const liters = (glasses * 0.25).toFixed(1);
+            document.getElementById('water-total').textContent = liters + 'L';
+        }
+
+        function showEnergyModal() {
+            const current = userData.energyLevels[userData.currentDay] || 5;
+            document.getElementById('energy-slider').value = current;
+            updateEnergySliderDisplay(current);
+            showModal('energy-modal');
+        }
+
+        function updateEnergySliderDisplay(value) {
+            document.getElementById('energy-slider-value').textContent = value;
+            const label = document.getElementById('energy-label');
+            const display = document.getElementById('energy-slider-value');
+            
+            if (value <= 3) {
+                label.textContent = 'Très fatigué';
+                display.className = 'energy-value energy-low';
+            } else if (value <= 6) {
+                label.textContent = 'Normal';
+                display.className = 'energy-value energy-medium';
+            } else {
+                label.textContent = "Plein d'énergie";
+                display.className = 'energy-value energy-high';
+            }
+        }
+
+        function saveEnergy() {
+            const energy = parseInt(document.getElementById('energy-slider').value);
+            userData.energyLevels[userData.currentDay] = energy;
+            saveData();
+            updateDisplay();
+            hideModal('energy-modal');
+            showToast('Énergie enregistrée ⚡', 'success');
+        }
+
+        function showWeightModal() {
+            document.getElementById('weight-modal-day').textContent = userData.currentDay;
+            document.getElementById('weight-input').value = userData.currentWeight || '';
+            showModal('weight-modal');
+            
+            if (userData.weights.length > 1) {
+                setTimeout(() => {
+                    document.getElementById('weight-chart-container').style.display = 'block';
+                    updateWeightChart();
+                }, 100);
+            }
+        }
+
+        function saveWeight() {
+            const weight = parseFloat(document.getElementById('weight-input').value);
+            if (weight) {
+                userData.currentWeight = weight;
+                userData.weights.push({
+                    day: userData.currentDay,
+                    weight: weight,
+                    date: new Date().toISOString()
+                });
+                userData.lastWeightCheck = userData.currentDay;
+                saveData();
+                updateDisplay();
+                checkBadges();
+                hideModal('weight-modal');
+                showToast('Poids enregistré ⚖️', 'success');
+                checkHealthStatus();
+            }
+        }
+
+        function updateWeightChart() {
+            const ctx = document.getElementById('weightChart');
+            if (!ctx) return;
+            
+            if (weightChart) weightChart.destroy();
+            
+            weightChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: userData.weights.map(w => `J${w.day}`),
+                    datasets: [{
+                        label: 'Poids',
+                        data: userData.weights.map(w => w.weight),
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#a6b3cc' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: {
+                            ticks: { color: '#a6b3cc' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showDayModal() {
+            document.getElementById('day-input').value = userData.currentDay;
+            showModal('day-modal');
+        }
+
+        function saveDay() {
+            const day = parseInt(document.getElementById('day-input').value);
+            if (day >= 1 && day <= 90) {
+                userData.currentDay = day;
+                currentPhase = Math.ceil(day / 30);
+                saveData();
+                updateDisplay();
+                hideModal('day-modal');
+                selectPhase(currentPhase);
+            }
+        }
+
+        function showBodyFatModal() {
+            showModal('bodyfat-modal');
+            if (userData.gender === 'female') {
+                document.getElementById('hip-input-container').style.display = 'block';
+            } else {
+                document.getElementById('hip-input-container').style.display = 'none';
+            }
+        }
+
+        function calculateBodyFat() {
+            const neck = parseFloat(document.getElementById('neck-input').value);
+            const waist = parseFloat(document.getElementById('waist-input').value);
+            const hip = parseFloat(document.getElementById('hip-input').value);
+            const height = userData.height;
+            
+            if (!neck || !waist || !height) {
+                showToast('Remplis tous les champs', 'error');
+                return;
+            }
+            
+            let bodyFat;
+            if (userData.gender === 'male') {
+                bodyFat = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+            } else {
+                if (!hip) {
+                    showToast('Remplis les hanches', 'error');
+                    return;
+                }
+                bodyFat = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+            }
+            
+            userData.bodyFat = bodyFat;
+            saveData();
+            updateDisplay();
+            
+            document.getElementById('bodyfat-value').textContent = bodyFat.toFixed(1) + '%';
+            document.getElementById('bodyfat-result').style.display = 'block';
+            showToast('Calculé 📊', 'success');
+        }
+
+        function showMeasurementsModal() {
+            showModal('measurements-modal');
+            displayMeasurementsHistory();
+        }
+
+        function saveMeasurements() {
+            const arm = parseFloat(document.getElementById('arm-input').value);
+            const chest = parseFloat(document.getElementById('chest-input').value);
+            const waist = parseFloat(document.getElementById('waist-measure-input').value);
+            const thigh = parseFloat(document.getElementById('thigh-input').value);
+            
+            if (!arm && !chest && !waist && !thigh) {
+                showToast('Remplis au moins 1 champ', 'error');
+                return;
+            }
+            
+            userData.measurements.push({
+                day: userData.currentDay,
+                date: new Date().toISOString(),
+                arm: arm || null,
+                chest: chest || null,
+                waist: waist || null,
+                thigh: thigh || null
+            });
+            
+            saveData();
+            displayMeasurementsHistory();
+            showToast('Enregistré 📏', 'success');
+            
+            document.getElementById('arm-input').value = '';
+            document.getElementById('chest-input').value = '';
+            document.getElementById('waist-measure-input').value = '';
+            document.getElementById('thigh-input').value = '';
+        }
+
+        function displayMeasurementsHistory() {
+            const container = document.getElementById('measurements-history');
+            if (userData.measurements.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 20px; font-size: 0.9em;">Aucune mesure</p>';
+                return;
+            }
+            
+            const latest = userData.measurements[userData.measurements.length - 1];
+            container.innerHTML = `
+                <h4 style="margin-bottom: 12px; font-size: 1em;">Dernières (J${latest.day})</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                    ${latest.arm ? `<div style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.8em; color: var(--text-secondary); margin-bottom: 5px;">Bras</div>
+                        <div style="font-size: 1.8em; font-weight: 800; color: var(--accent-blue);">${latest.arm}</div>
+                        <div style="font-size: 0.7em; color: var(--text-secondary);">cm</div>
+                    </div>` : ''}
+                    ${latest.chest ? `<div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.8em; color: var(--text-secondary); margin-bottom: 5px;">Poitrine</div>
+                        <div style="font-size: 1.8em; font-weight: 800; color: var(--accent-green);">${latest.chest}</div>
+                        <div style="font-size: 0.7em; color: var(--text-secondary);">cm</div>
+                    </div>` : ''}
+                    ${latest.waist ? `<div style="background: rgba(245, 158, 11, 0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.8em; color: var(--text-secondary); margin-bottom: 5px;">Taille</div>
+                        <div style="font-size: 1.8em; font-weight: 800; color: var(--accent-orange);">${latest.waist}</div>
+                        <div style="font-size: 0.7em; color: var(--text-secondary);">cm</div>
+                    </div>` : ''}
+                    ${latest.thigh ? `<div style="background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.8em; color: var(--text-secondary); margin-bottom: 5px;">Cuisse</div>
+                        <div style="font-size: 1.8em; font-weight: 800; color: var(--accent-purple);">${latest.thigh}</div>
+                        <div style="font-size: 0.7em; color: var(--text-secondary);">cm</div>
+                    </div>` : ''}
+                </div>
+            `;
+        }
+
+        function showRMCalculator() {
+            showModal('rm-modal');
+        }
+
+        function calculateRM() {
+            const weight = parseFloat(document.getElementById('rm-weight').value);
+            const reps = parseInt(document.getElementById('rm-reps').value);
+            const exercise = document.getElementById('rm-exercise').value;
+            
+            if (!weight || !reps) {
+                showToast('Remplis les champs', 'error');
+                return;
+            }
+            
+            const oneRM = weight * (1 + reps / 30);
+            
+            userData.oneRepMaxes[exercise] = {
+                value: oneRM,
+                date: new Date().toISOString()
+            };
+            
+            saveData();
+            checkBadges();
+            
+            document.getElementById('rm-value').textContent = oneRM.toFixed(1) + ' kg';
+            document.getElementById('rm-90').textContent = (oneRM * 0.9).toFixed(1) + ' kg';
+            document.getElementById('rm-80').textContent = (oneRM * 0.8).toFixed(1) + ' kg';
+            document.getElementById('rm-70').textContent = (oneRM * 0.7).toFixed(1) + ' kg';
+            document.getElementById('rm-60').textContent = (oneRM * 0.6).toFixed(1) + ' kg';
+            
+            document.getElementById('rm-result').style.display = 'block';
+            showToast('Calculé 💪', 'success');
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.closest('.nav-btn').classList.add('active');
+            
+            if (tab === 'workout') {
+                document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
+            } else if (tab === 'progress') {
+                showProgressModal();
+            } else if (tab === 'photos') {
+                showModal('photos-modal');
+            } else if (tab === 'more') {
+                showModal('more-modal');
+            }
+        }
+
+        function showProgressModal() {
+            showModal('progress-modal');
+            setTimeout(() => {
+                updateProgressChart();
+            }, 100);
+        }
+
+        function updateProgressChart() {
+            const ctx = document.getElementById('progressChart');
+            if (!ctx || userData.weights.length < 2) return;
+            
+            if (progressChart) progressChart.destroy();
+            
+            progressChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: userData.weights.map(w => `J${w.day}`),
+                    datasets: [{
+                        label: 'Poids',
+                        data: userData.weights.map(w => w.weight),
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Objectif',
+                        data: Array(userData.weights.length).fill(userData.targetWeight),
+                        borderColor: '#10b981',
+                        borderDash: [5, 5],
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#a6b3cc' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#a6b3cc' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: {
+                            ticks: { color: '#a6b3cc' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        }
+                    }
+                }
+            });
+            
+            const totalLoss = userData.startWeight - userData.currentWeight;
+            const remaining = userData.currentWeight - userData.targetWeight;
+            document.getElementById('total-loss').textContent = totalLoss.toFixed(1) + ' kg';
+            document.getElementById('remaining').textContent = remaining.toFixed(1) + ' kg';
+            
+            if (userData.weights.length >= 7) {
+                const recent = userData.weights.slice(-7);
+                const weekLoss = recent[0].weight - recent[recent.length - 1].weight;
+                document.getElementById('weekly-loss').textContent = weekLoss.toFixed(2) + ' kg';
+                
+                if (weekLoss > 1) {
+                    document.getElementById('pace-indicator').textContent = '🚨 Trop rapide';
+                    document.getElementById('pace-indicator').style.color = 'var(--accent-red)';
+                } else if (weekLoss >= 0.5) {
+                    document.getElementById('pace-indicator').textContent = '✅ Parfait';
+                    document.getElementById('pace-indicator').style.color = 'var(--accent-green)';
+                } else {
+                    document.getElementById('pace-indicator').textContent = '⚠️ Lent';
+                    document.getElementById('pace-indicator').style.color = 'var(--accent-orange)';
+                }
+            }
+        }
+
+        function uploadPhoto(type) {
+            currentPhotoType = type;
+            document.getElementById('photo-input').click();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Photo trop grosse (max 5MB)', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                userData.photos[currentPhotoType] = e.target.result;
+                document.getElementById(`preview-${currentPhotoType}`).src = e.target.result;
+                document.getElementById(`preview-${currentPhotoType}`).style.display = 'block';
+                saveData();
+                showToast('Photo enregistrée 📸', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const macroInfo = {
+            protein: {
+                title: 'Protéines',
+                content: '<h3 style="color: var(--accent-blue); margin-bottom: 10px;">Rôle</h3><p style="font-size: 0.95em;">Construction musculaire, réparation tissulaire, enzymes</p><h3 style="color: var(--accent-blue); margin: 15px 0 10px;">Bénéfices</h3><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Synthèse musculaire</li><li>Satiété augmentée</li><li>Protège le muscle en déficit</li><li>Effet thermique 20-30%</li></ul><h3 style="color: var(--accent-blue); margin: 15px 0 10px;">Sources</h3><p style="font-size: 0.95em;">Poulet, poisson, œufs, whey, légumineuses</p><h3 style="color: var(--accent-blue); margin: 15px 0 10px;">Timing</h3><p style="font-size: 0.95em;">20-40g par repas. Important post-training (30-60min après)</p>'
+            },
+            carbs: {
+                title: 'Glucides',
+                content: '<h3 style="color: var(--accent-green); margin-bottom: 10px;">Rôle</h3><p style="font-size: 0.95em;">Énergie pour l\'entraînement et cerveau</p><h3 style="color: var(--accent-green); margin: 15px 0 10px;">Bénéfices</h3><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Reconstitue glycogène</li><li>Performance force/endurance</li><li>Régule humeur</li><li>Favorise récupération</li></ul><h3 style="color: var(--accent-green); margin: 15px 0 10px;">Sources</h3><p style="font-size: 0.95em;">Riz, avoine, patate douce, fruits, quinoa</p><h3 style="color: var(--accent-green); margin: 15px 0 10px;">Timing</h3><p style="font-size: 0.95em;">Autour training (2-3h avant + après). Réduits le soir</p>'
+            },
+            fats: {
+                title: 'Lipides',
+                content: '<h3 style="color: var(--accent-orange); margin-bottom: 10px;">Rôle</h3><p style="font-size: 0.95em;">Hormones, santé cellulaire, vitamines</p><h3 style="color: var(--accent-orange); margin: 15px 0 10px;">Bénéfices</h3><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Synthèse testostérone</li><li>Absorption vitamines A,D,E,K</li><li>Protection organes</li><li>Santé cardiovasculaire</li></ul><h3 style="color: var(--accent-orange); margin: 15px 0 10px;">Sources</h3><p style="font-size: 0.95em;">Huile olive, avocat, noix, poissons gras</p><h3 style="color: var(--accent-orange); margin: 15px 0 10px;">Timing</h3><p style="font-size: 0.95em;">Évite avant/après training. Privilégie matin et repas éloignés</p>'
+            }
+        };
+
+        const supplementInfo = {
+            'carnitine': {
+                title: 'L-Carnitine',
+                content: '<p style="font-size: 0.95em; line-height: 1.8; margin-bottom: 15px;">Transporte les graisses vers les mitochondries pour être brûlées</p><h4 style="color: var(--accent-red); margin-bottom: 10px;">Bénéfices</h4><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Utilisation graisses comme énergie</li><li>Performance endurance</li><li>Réduit fatigue</li></ul><h4 style="color: var(--accent-red); margin: 15px 0 10px;">Timing</h4><p style="font-size: 0.95em;"><strong>À jeun (6h30)</strong> - Glycogène bas = max oxydation graisses</p><h4 style="color: var(--accent-red); margin: 15px 0 10px;">Dosage</h4><p style="font-size: 0.95em;">1-2g/jour (L-Tartrate)</p>'
+            },
+            'vitamine-d3': {
+                title: 'Vitamine D3',
+                content: '<p style="font-size: 0.95em; line-height: 1.8; margin-bottom: 15px;">Hormone pour immunité, os et testostérone</p><h4 style="color: var(--accent-orange); margin-bottom: 10px;">Bénéfices</h4><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Optimise testostérone</li><li>Force musculaire</li><li>Système immunitaire</li><li>Humeur</li></ul><h4 style="color: var(--accent-orange); margin: 15px 0 10px;">Timing</h4><p style="font-size: 0.95em;"><strong>Avec 1er repas (12h)</strong> - Liposoluble, besoin graisses</p><h4 style="color: var(--accent-orange); margin: 15px 0 10px;">Dosage</h4><p style="font-size: 0.95em;">2000-4000 IU/jour</p>'
+            },
+            'omega-3': {
+                title: 'Omega-3',
+                content: '<p style="font-size: 0.95em; line-height: 1.8; margin-bottom: 15px;">Acides gras essentiels anti-inflammatoires</p><h4 style="color: var(--accent-blue); margin-bottom: 10px;">Bénéfices</h4><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Réduit inflammation</li><li>Améliore récupération</li><li>Santé cardio/cerveau</li><li>Perte graisse abdominale</li></ul><h4 style="color: var(--accent-blue); margin: 15px 0 10px;">Timing</h4><p style="font-size: 0.95em;"><strong>2 caps matin + 2 caps soir</strong> - Avec repas</p><h4 style="color: var(--accent-blue); margin: 15px 0 10px;">Dosage</h4><p style="font-size: 0.95em;">2-3g EPA+DHA/jour</p>'
+            },
+            'creatine': {
+                title: 'Créatine',
+                content: '<p style="font-size: 0.95em; line-height: 1.8; margin-bottom: 15px;">Le plus étudié et efficace pour force</p><h4 style="color: var(--accent-green); margin-bottom: 10px;">Bénéfices</h4><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>+10-15% force/puissance</li><li>Meilleures perfs 1-12 reps</li><li>Récup entre séries</li><li>Gain masse maigre</li></ul><h4 style="color: var(--accent-green); margin: 15px 0 10px;">Timing</h4><p style="font-size: 0.95em;"><strong>Post-workout</strong> - Absorption optimale</p><h4 style="color: var(--accent-green); margin: 15px 0 10px;">Dosage</h4><p style="font-size: 0.95em;">5g/jour. Boire 3-4L eau</p><p style="color: var(--accent-orange); margin-top: 15px; padding: 12px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; font-size: 0.9em;">Rétention eau +1-2kg = normal</p>'
+            },
+            'magnesium': {
+                title: 'Magnésium',
+                content: '<p style="font-size: 0.95em; line-height: 1.8; margin-bottom: 15px;">Minéral pour 300+ réactions, sommeil</p><h4 style="color: var(--accent-purple); margin-bottom: 10px;">Bénéfices</h4><ul style="padding-left: 20px; line-height: 1.8; font-size: 0.95em;"><li>Sommeil profond</li><li>Anti-crampes</li><li>Réduit stress</li><li>Synthèse protéique</li></ul><h4 style="color: var(--accent-purple); margin: 15px 0 10px;">Timing</h4><p style="font-size: 0.95em;"><strong>30-60min avant coucher</strong> - Relaxation</p><h4 style="color: var(--accent-purple); margin: 15px 0 10px;">Dosage</h4><p style="font-size: 0.95em;">300-400mg (bisglycinate)</p>'
+            }
+        };
+
+        function showMacroInfo(type) {
+            const info = macroInfo[type];
+            document.getElementById('info-title').textContent = info.title;
+            document.getElementById('info-content').innerHTML = info.content;
+            showModal('info-modal');
+        }
+
+        function showSupplementInfo(type) {
+            const info = supplementInfo[type];
+            document.getElementById('info-title').textContent = info.title;
+            document.getElementById('info-content').innerHTML = info.content;
+            showModal('info-modal');
+        }
+
+        function showFCMCalculator() {
+            hideModal('more-modal');
+            setTimeout(() => {
+                const fcm = 220 - userData.age;
+                document.getElementById('fcm-value').textContent = fcm;
+                document.getElementById('zone2-range').textContent = `${Math.round(fcm * 0.65)}-${Math.round(fcm * 0.75)} bpm`;
+                document.getElementById('hiit-range').textContent = `${Math.round(fcm * 0.85)}-${Math.round(fcm * 0.95)} bpm`;
+                showModal('fcm-modal');
+            }, 300);
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(userData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `superman-pro-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            showToast('Exporté', 'success');
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        Object.assign(userData, imported);
+                        saveData();
+                        location.reload();
+                    } catch (err) {
+                        showToast('Erreur import', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function saveData() {
+            try {
+                const notes = document.getElementById('daily-notes');
+                if (notes) {
+                    userData.notes[userData.currentDay] = notes.value;
+                }
+                localStorage.setItem('roadToSupermanPro', JSON.stringify(userData));
+            } catch (e) {
+                console.error('Erreur sauvegarde:', e);
+            }
+        }
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem('roadToSupermanPro');
+                if (saved) {
+                    Object.assign(userData, JSON.parse(saved));
+                }
+            } catch (e) {
+                console.error('Erreur chargement:', e);
+            }
+        }
+
+        function showModal(id) {
+            document.getElementById(id).classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(id) {
+            document.getElementById(id).classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('load', () => {
+            loadData();
+            
+            const hasDefaultValues = userData.startWeight && userData.startWeight > 0;
+            if (!hasDefaultValues) {
+                showModal('setup-modal');
+            } else {
+                currentPhase = Math.ceil(userData.currentDay / 30);
+                updateDisplay();
+                renderExercises(0);
+                renderMeals();
+                
+                if (userData.photos.before) {
+                    document.getElementById('preview-before').src = userData.photos.before;
+                    document.getElementById('preview-before').style.display = 'block';
+                }
+                if (userData.photos.after) {
+                    document.getElementById('preview-after').src = userData.photos.after;
+                    document.getElementById('preview-after').style.display = 'block';
+                }
+            }
+        });
+
+        setInterval(() => {
+            const notes = document.getElementById('daily-notes');
+            if (notes && notes.value !== (userData.notes[userData.currentDay] || '')) {
+                saveData();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
